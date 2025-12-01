@@ -1,0 +1,184 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { Menu, X, Mail, Users, ClipboardList, Home, Settings } from "lucide-react";
+
+// Single-file React component for a professional-looking site
+// TailwindCSS is required. Also framer-motion and lucide-react for icons.
+
+export default function LegacyTownSite() {
+  const [open, setOpen] = React.useState(false);
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black text-white" dir="rtl">
+      {/* Header */}
+      <header class="header">
+    <img src="/assets/logo.png" alt="Legacy Town Logo" class="logo" />
+    <h1>Legacy Town</h1>
+    <nav>
+      <a href="#home">الصفحة الرئيسية</a>
+      <a href="#rules">القوانين</a>
+      <a href="#activation">طريقة التفعيل</a>
+    </nav>
+  </header>
+
+      <main className="max-w-6xl mx-auto px-6 py-12">
+        {/* Hero */}
+        <section id="home" className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div>
+            <motion.h2 initial={{ x: -50, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.5 }} className="text-4xl md:text-5xl font-extrabold leading-tight">
+              مرحباً في
+              <span className="text-red-500"> 𝐋𝐞𝐠𝐚𝐜𝐲 𝐓𝐨𝐰𝐧</span>
+            </motion.h2>
+            <p className="mt-4 text-gray-300">مدينة رول بلاي احترافية تعرض قوانين واضحة، نظام اقتصادي متوازن، وفرص للتقديم للوزارات والأدوار القيادية. هنا المتعة والمسؤولية معاً.</p>
+
+            <div className="mt-6 flex gap-3">
+              <a href="#apply" className="inline-block px-5 py-3 bg-red-600 rounded shadow font-semibold">اقدم الآن</a>
+              <a href="#rules" className="inline-block px-5 py-3 border border-red-700 rounded text-red-200">اقرأ القوانين</a>
+            </div>
+          </div>
+
+          <div className="bg-gradient-to-br from-red-900 via-black to-gray-900 p-6 rounded-2xl shadow-2xl">
+            <div className="h-56 md:h-72 rounded-lg bg-[url('https://images.unsplash.com/photo-1549645084-9a1f6a2b5f58?auto=format&fit=crop&w=800&q=60')] bg-center bg-cover opacity-90 rounded-lg"></div>
+            <div className="mt-4 text-sm text-gray-300">صورة تمثيلية للمدينة — يمكن استبدالها بصورة السيرفر أو لوجو خاص.</div>
+          </div>
+        </section>
+
+        {/* Rules */}
+        <section id="rules" className="mt-16">
+          <h3 className="text-2xl font-bold">قوانين السيرفر</h3>
+          <p className="text-gray-300 mt-2">هذي نسخة منظمة من القوانين الأساسية. لازم كل لاعب يقرأها ويوافق عليها قبل اللعب.</p>
+
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <motion.div initial={{ y: 10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.1 }} className="bg-gray-900/60 p-5 rounded-lg border border-red-800">
+              <h4 className="font-bold">1. الاحترام والسلوك</h4>
+              <ul className="mt-3 list-disc list-inside text-gray-300">
+                <li>ممنوع الإهانة أو العنصرية أو أي مضايقات.</li>
+                <li>الخلافات تُحل داخل القواعد وبواسطة الإدارة.</li>
+              </ul>
+            </motion.div>
+
+            <motion.div initial={{ y: 10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 }} className="bg-gray-900/60 p-5 rounded-lg border border-red-800">
+              <h4 className="font-bold">2. التمثيل الواقعي (RP)</h4>
+              <ul className="mt-3 list-disc list-inside text-gray-300">
+                <li>اللاعب لازم يتصرف ضمن شخصيته ولا يكسر القصة بدون سبب RP واضح.</li>
+                <li>الـMeta-gaming والـPower-gaming ممنوعان.</li>
+              </ul>
+            </motion.div>
+
+            <motion.div initial={{ y: 10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.3 }} className="bg-gray-900/60 p-5 rounded-lg border border-red-800">
+              <h4 className="font-bold">3. السرية ونظام الجرائم</h4>
+              <ul className="mt-3 list-disc list-inside text-gray-300">
+                <li>السرقات والعمليات يخضعون لنظام واضح — لا استغلال أخطاء النظام.</li>
+                <li>التبليغ عن الثغرات إلزامي للإدارة.</li>
+              </ul>
+            </motion.div>
+
+            <motion.div initial={{ y: 10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.4 }} className="bg-gray-900/60 p-5 rounded-lg border border-red-800">
+              <h4 className="font-bold">4. العقوبات</h4>
+              <ul className="mt-3 list-disc list-inside text-gray-300">
+                <li>كل مخالفة لها عقوبة واضحة (تحذير - حظر مؤقت - حظر دائم).</li>
+                <li>القرارات النهائية بيد الإدارة بعد مراجعة الأدلة.</li>
+              </ul>
+            </motion.div>
+          </div>
+
+          <div className="mt-6 text-sm text-gray-400">ملاحظة: تقدر تضيف قوانين تفصيلية للوزارات والمهام داخل قسم "التقديم" أو صفحة منفصلة لاحقاً.</div>
+        </section>
+
+        {/* Application */}
+        <section id="apply" className="mt-16">
+          <h3 className="text-2xl font-bold">نموذج التقديم على الإدارة والوزارات</h3>
+          <p className="text-gray-300 mt-2">املأ النموذج أدناه لتقديم طلبك. تقدر تعدل الحقول بحسب كل وزارة لاحقاً.</p>
+
+          <form className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4" onSubmit={(e) => { e.preventDefault(); alert('تم إرسال الطلب (تجريبي). تأكد من ربط الفورم بباك اند أو بريد إلكتروني)'); }}>
+            <input required placeholder="الاسم الكامل" className="p-3 bg-gray-800 rounded border border-red-800" />
+            <input required placeholder="العمر" type="number" className="p-3 bg-gray-800 rounded border border-red-800" />
+            <input required placeholder="اسم المستخدم في الديسكورد" className="p-3 bg-gray-800 rounded border border-red-800" />
+            <select required className="p-3 bg-gray-800 rounded border border-red-800">
+              <option>اختر الوزارة أو الدور</option>
+              <option>وزارة الداخلية</option>
+              <option>الشرطة</option>
+              <option>التمثيل الحر / صحفي</option>
+            </select>
+            <textarea required placeholder="سجل تجربة RP، لماذا تريد هذه الوظيفة؟ (مقتضب)" className="p-3 bg-gray-800 rounded border border-red-800 col-span-1 md:col-span-2" rows={4}></textarea>
+
+            <button className="col-span-1 md:col-span-2 px-5 py-3 bg-red-600 rounded font-semibold">أرسل الطلب</button>
+          </form>
+        </section>
+
+        {/* Economy / Gang system */}
+        <section id="economy" className="mt-16">
+          <h3 className="text-2xl font-bold">النظام الاقتصادي و نقاط العصابات</h3>
+          <p className="text-gray-300 mt-2">نظام نقاط واقعي ومتوازن يدعم النشاطات والمهام داخل المدينة. يمكنك تعديل القيم في الباك اند بسهولة.</p>
+
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="p-4 bg-gray-900/60 rounded border border-red-800">
+              <h4 className="font-bold">شراء/بيع</h4>
+              <p className="text-sm text-gray-300 mt-2">سوق داخلي متوازن مع ضوابط تمنع الاستغلال.</p>
+            </div>
+
+            <div className="p-4 bg-gray-900/60 rounded border border-red-800">
+              <h4 className="font-bold">نقاط العصابات</h4>
+              <p className="text-sm text-gray-300 mt-2">كل عصابة تحصل على نقاط تتنافس عليها أسبوعياً — جوائز قيّمة للفائز.</p>
+            </div>
+
+            <div className="p-4 bg-gray-900/60 rounded border border-red-800">
+              <h4 className="font-bold">عمليات وصلاحيات</h4>
+              <p className="text-sm text-gray-300 mt-2">الأنظمة قابلة للتخصيص لإضافة عمليات سرقة مع قواعد RP واضحة.</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Staff */}
+        <section id="staff" className="mt-16">
+          <h3 className="text-2xl font-bold">فريق الإدارة</h3>
+          <p className="text-gray-300 mt-2">قائمة الأعضاء الإداريين والمسؤوليات.</p>
+
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+            {/* Example cards - replace with real names */}
+            {[
+              { name: 'فيصل (Owner)', role: 'المالك' },
+              { name: 'عزام القريش', role: 'المطور' },
+              { name: 'م. الدعم', role: 'دعم فني' },
+              { name: 'قائد الشرطة', role: 'رئيس وزارة الداخلية' },
+            ].map((m) => (
+              <div key={m.name} className="p-4 bg-gray-900/60 rounded border border-red-800 text-center">
+                <div className="w-20 h-20 mx-auto rounded-full bg-red-700 flex items-center justify-center font-bold text-xl">{m.name.charAt(0)}</div>
+                <div className="mt-3 font-semibold">{m.name}</div>
+                <div className="text-sm text-gray-300">{m.role}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section id="contact" className="mt-16 mb-20">
+          <h3 className="text-2xl font-bold">تواصل معنا</h3>
+          <p className="text-gray-300 mt-2">روابط مفيدة وسرعة الردود عبر القنوات الرسمية.</p>
+
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="p-4 bg-gray-900/60 rounded border border-red-800">
+              <div className="flex items-center gap-3"><Mail /> <span className="font-semibold">بريد الدعم</span></div>
+              <div className="text-sm text-gray-300 mt-2">support@legacytown.example (استبدل بالبريد الحقيقي)</div>
+            </div>
+
+            <div className="p-4 bg-gray-900/60 rounded border border-red-800">
+              <div className="flex items-center gap-3"><Users /> <span className="font-semibold">ديسكورد</span></div>
+              <div className="text-sm text-gray-300 mt-2">رابط الدعوة: invite.link/legacytown</div>
+            </div>
+
+            <div className="p-4 bg-gray-900/60 rounded border border-red-800">
+              <div className="flex items-center gap-3"><ClipboardList /> <span className="font-semibold">تقارير وطلبات</span></div>
+              <div className="text-sm text-gray-300 mt-2">استخدم نموذج التقديم أو تواصل مع الإدارة داخل الديسكورد</div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <footer className="bg-black border-t border-red-800 py-6">
+        <div className="max-w-6xl mx-auto px-6 text-center text-sm text-gray-400">© {new Date().getFullYear()} 𝐋𝐞𝐠𝐚𝐜𝐲 𝐓𝐨𝐰𝐧 — جميع الحقوق محفوظة</div>
+      </footer>
+    </div>
+  );
+}
